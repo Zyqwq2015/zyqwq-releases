@@ -19,8 +19,8 @@ jobs:
             file: zyqwq-x64-setup.exe
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - if: runner.os == 'Linux'
@@ -43,15 +43,15 @@ jobs:
             cp "${sig%.sig}" out/${{ matrix.file }}
             cp "$sig" out/${{ matrix.file }}.sig
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.bundle }}
           path: out/
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -59,7 +59,7 @@ jobs:
         env:
           APK_KEY: ${{ secrets.APK_KEY }}
           APK_PASS: ${{ secrets.APK_PASS }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: android
           path: out/*.apk
@@ -69,8 +69,8 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
         with:
           path: out
           merge-multiple: true
